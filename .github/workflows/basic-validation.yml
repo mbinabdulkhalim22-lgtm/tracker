@@ -1,7 +1,8 @@
 name: Basic validation
 on:
   push:run
-    branches:. GitHub-Azure 
+    branches:git rm -- .github/workflows/basic-validation.yml
+git revert --continue
       - main
       - '**.md'
   pull_request:
@@ -10,6 +11,4 @@ on:
 jobs:
   call-basic-validation:
     name: Basic validation
-    uses: actions/reusable-workflows/.github/workflows/basic-validation.yml@main
-    with:
-      node-version: '24.x
+    uses: actions/reusable-workflows/.github/workflows/basic-validation.yml@mai
