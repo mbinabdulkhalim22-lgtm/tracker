@@ -1,5 +1,4 @@
 name: e2e-cache
-
 on:
   pull_request:
     paths-ignore:
@@ -11,7 +10,6 @@ on:
     paths-ignore:
       - '**.md'
   workflow_dispatch:
-
 permissions:
   contents: read
 jobs:
@@ -40,7 +38,6 @@ jobs:
             python-version: pypy-3.11-v7.x
           - os: windows-11-arm
             python-version: '3.10'
-
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Python
@@ -50,7 +47,6 @@ jobs:
           cache: 'pip'
       - name: Install dependencies
         run: pip install numpy pandas requests
-
   python-pipenv-dependencies-caching:
     name: Test pipenv (Python ${{ matrix.python-version}}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -102,7 +98,6 @@ jobs:
           }
       - name: Run Python Script
         run: pipenv run python test-pipenv.py
-
   python-poetry-dependencies-caching:
     name: Test poetry (Python ${{ matrix.python-version}}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -184,7 +179,6 @@ jobs:
           cache-dependency-path: __tests__/data/requirements.txt
       - name: Install dependencies
         run: pip install numpy pandas requests
-
   python-pipenv-dependencies-caching-path:
     name: Test pipenv (Python ${{ matrix.python-version}}, ${{ matrix.os }}, caching path)
     runs-on: ${{ matrix.os }}
@@ -237,7 +231,6 @@ jobs:
           }
       - name: Run Python Script
         run: pipenv run python test-pipenv.py
-
   python-pip-dependencies-caching-with-pip-version:
     name: Test pip (Python ${{ matrix.python-version}}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -268,7 +261,6 @@ jobs:
           pip-version: '25.0.1'
       - name: Install dependencies
         run: pip install numpy pandas requests
-
   python-pip-dependencies-caching-path-with-pip-version:
     name: Test pip (Python ${{ matrix.python-version}}, ${{ matrix.os }}, caching path)
     runs-on: ${{ matrix.os }}
