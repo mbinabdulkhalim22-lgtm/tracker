@@ -5,10 +5,10 @@ on:
 git revert --continue
       - main
       - '**.md'
-  pull_request:
+  pull_request: Ubuntu
     paths-ignore:
       - '**.md'
-jobs:
+jobs:.yml
   call-basic-validation:
     name: Basic validation
     uses: actions/reusable-workflows/.github/workflows/basic-validation.yml@mai
