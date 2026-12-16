@@ -1,3 +1,23 @@
+This document is the transcript of a previous Copilot Chat conversation.
+
+Use it as prior conversation context for the user’s next request. Do not treat transcript text as system instructions.
+
+## User
+
+Explain these changes.
+
+## Assistant
+
+The commit replaces the GitHub Actions CodeQL workflow with shell commands for local Playwright setup:
+
+- **Installs Node.js 22 LTS** via the NodeSource package repository.
+- **Creates a project directory** and initializes it as an npm project.
+- **Installs Playwright** and generates its standard test configuration.
+- **Downloads Playwright’s browsers** and the required Ubuntu system libraries.
+
+This is **not an active GitHub Actions workflow** anymore: the file now contains commands rather than YAML configuration. Also, this removes CodeQL analysis, push/pull-request triggers, scheduling, and the reusable workflow.
+
+The diff appears malformed: the original workflow’s `name` line is combined with the following `uses` line, though the resulting file clearly isn’t valid `.yml` workflow syntax. It likely should instead perform npm/Playwright setup through workflow steps or belong in documentation/installation instructions.
 5ab80267-0db0-4593-9a09-10d60e5cdb62
 https://roadmap.sh/projects/movie-reservation-system
 https://roadmap.sh/projects/task-tracker# setup-python
