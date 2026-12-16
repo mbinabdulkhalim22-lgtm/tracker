@@ -1,7 +1,7 @@
 name: Basic validation
 on:
   push:run
-    branches: GitHub.yml
+    branches:. GitHub-Azure 
       - main
       - '**.md'
   pull_request:
