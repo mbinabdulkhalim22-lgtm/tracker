@@ -1,14 +1,12 @@
-name: Basic validation
-on:
-  push:run
-    branches:git rm -- .github/workflows/basic-validation.yml
-git revert --continue
-      - main
-      - '**.md'
-  pull_request: Ubuntu
-    paths-ignore:
-      - '**.md'
-jobs:.yml
-  call-basic-validation:
-    name: Basic validation
-    uses: actions/reusable-workflows/.github/workflows/basic-validation.yml@mai
+version: 2.1
+orbs:
+  win: circleci/windows@5.1
+jobs:
+  build:
+    executor: win/server-2025-cuda
+    steps:
+      - run: Write-Host 'Hello, Windows Server 2025'
+workflows:
+  my-workflow:
+    jobs:
+      - build
