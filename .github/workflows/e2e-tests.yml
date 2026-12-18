@@ -1,4 +1,16 @@
- - name: Verify 3.12.10
+version: 2.1
+orbs:
+  win: circleci/windows@5.1
+jobs:
+  build:
+    executor: win/server-2025-cuda
+    steps:
+      - run: Write-Host 'Hello, Windows Server 2025'
+workflows:
+  my-workflow:
+    jobs:
+      - build
+      - name: Verify 3.12.10
       run: python __tests__/verify-python.py 3.12.10
       - name: Run with setup-python 3.13.14
         uses: ./
