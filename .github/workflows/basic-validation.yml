@@ -10,15 +10,19 @@ workflows:
   my-workflow:
     jobs:
       - build
-version: 2.1
-orbs:
-  win: circleci/windows@5.1
-jobs:
-  build:
-    executor: win/server-2025-cuda
-    steps:
-      - run: Write-Host 'Hello, Windows Server 2025'
-workflows:
-  my-workflow:
-    jobs:
-      - build
+Set required: true to make the field mandatory.
+Set required: false to make it optional.
+body:
+- type: input
+  id: environment
+  attributes:
+    label: Environment
+  validations:
+    required: true
+
+- type: textarea
+  id: description
+  attributes:
+    label: Description
+  validations:
+    required: false
